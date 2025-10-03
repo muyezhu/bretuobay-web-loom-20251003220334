@@ -1,6 +1,5 @@
-import QueryCore from './QueryCore';
+// Export types
+export type { EventMap, EventBus, Listener, GenericListener } from './types';
 
-// Export the main class and interfaces
-export type { QueryCoreOptions, EndpointOptions, EndpointState } from './QueryCore';
-
-export { QueryCore };
+// Export the factory function
+export { createEventBus } from './EventBus';
