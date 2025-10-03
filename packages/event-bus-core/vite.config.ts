@@ -3,30 +3,33 @@ import dts from 'vite-plugin-dts';
 
 export default defineConfig({
   build: {
-    outDir: 'dist', // Explicitly set outDir
+    outDir: 'dist',
     lib: {
       entry: './src/index.ts',
       formats: ['es', 'umd'],
-      name: 'QueryCore', // For UMD global variable
-      fileName: (format) => `query-core.${format}.js`,
+      name: 'EventBusCore',
+      fileName: (format) => `event-bus-core.${format}.js`,
     },
     rollupOptions: {
-      // No external dependencies for QueryCore
-      output: {
-        // No globals needed as no externals
-      },
+      output: {},
     },
   },
-  plugins: [dts({ insertTypesEntry: true, outDir: 'dist', tsconfigPath: './tsconfig.json', rollupTypes: true })], // also specify for dts plugin
+  plugins: [
+    dts({
+      insertTypesEntry: true,
+      outDir: 'dist',
+      tsconfigPath: './tsconfig.json',
+      rollupTypes: true,
+    }),
+  ],
   server: {
-    // Expose tests directory for the custom runner
     fs: {
-      allow: ['.', 'tests'], // Allow serving files from root and tests directory
+      allow: ['.', 'tests'],
     },
   },
   test: {
-    globals: true, // Optional: to use vitest globals like describe, it without importing
-    environment: 'node', // Or 'jsdom'
-    testTimeout: 10000, // Global timeout of 10 seconds
+    globals: true,
+    environment: 'node',
+    testTimeout: 10000,
   },
 });
