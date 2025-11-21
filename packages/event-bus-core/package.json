@@ -1,6 +1,6 @@
 {
-  "name": "@web-loom/store-core",
-  "description": "A minimal client state management library for building reactive web applications.",
+  "name": "@web-loom/event-bus-core",
+  "description": "A framework-agnostic Event Bus library.",
   "author": "Festus Yeboah<festus.yeboah@hotmail.com>",
   "license": "MIT",
   "private": false,
